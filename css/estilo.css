@@ -106,3 +106,21 @@ p { text-wrap: pretty; } small { font-size: .88rem; }
   .busca { height: min(700px, 86vh); margin-top: 7vh; padding: 24px; } .busca .campo { max-width: none; } .v-a, .v-p { display: grid !important; top: 50%; } .v-a { left: 20px; } .v-p { right: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* Celular */
+.mais { display: none; }
+@media (max-width: 599.98px) {
+  .capa { height: clamp(420px, 130vw, 560px); }
+  .capa::after { background: linear-gradient(#fff 24%, #ffffffd9 32%, #fff0 52%); }
+  .capa-texto { padding: 14px 24px 0; color: var(--tinta); } .capa-texto h1 { color: var(--oliva); -webkit-text-stroke: 0; } .capa-texto p { margin-bottom: 0; } .capa-texto .bt { display: none; }
+  .achar { padding-top: 16px; } .campo { padding: 0 16px; gap: 10px; } .campo > span { white-space: nowrap; font-size: .96rem; }
+  .atalhos { margin-top: 14px; } .atalhos a { align-content: start; padding: 10px 0; }
+  .chips { flex-wrap: wrap; justify-content: center; gap: 2px 20px; } .chips a { font-size: .97rem; min-height: 42px; } .chips .ic { display: none; }
+  .lucy { padding-inline: 14px; } .lucy .bt { white-space: nowrap; padding: 0 18px; }
+  .rodape-links { display: grid; grid-template-columns: auto auto; gap: 2px 34px; }
+  .galeria:not(.toda) .g-linha:nth-child(n+6) { display: none; } .galeria:not(.toda) + .mais { display: flex; justify-content: center; margin-top: 30px; }
+  .pagina .grade { grid-template-columns: 1fr 1fr; gap: 26px 14px; } .pagina .grade .cartao h3 { font-size: 1rem; } .pagina .grade .cartao p { font-size: .86rem; }
+  .pagina .grade .largo, .pagina .grade .cartao:only-child { grid-column: 1 / -1; } .pagina .grade .largo { order: 1; }
+}
+@media (max-width: 374px) { .lucy .bt { font-size: .88rem; padding: 0 14px; } }
+@media (max-width: 350px) { .campo > span { font-size: .84rem; } .lucy { padding-inline: 10px; } .lucy .bt { font-size: .84rem; padding: 0 12px; } }

@@ -66,12 +66,12 @@
     return rows.map(l => ({ l, r: i => r(f[i][0]), soma: soma(l) }));
   }
   const galeria = a => `<div class="galeria">${linhasDeFotos(a.f).map(o => `<div class="g-linha">${o.l.map(i => { const [n, pt, en] = a.f[i], leg = lang === "pt" ? pt : en;
-    return `<button style="flex:${o.r(i).toFixed(4)} 1 0" data-visor="${a.id}|${i}" aria-label="${u("ampliar")}: ${leg}">${foto(n, "", `(min-width:960px) ${Math.round(o.r(i) / o.soma * 90)}vw, ${Math.round(o.r(i) / o.soma * 100)}vw`)}<span>${leg}</span></button>`; }).join("")}</div>`).join("")}</div>`;
+    return `<button style="flex:${o.r(i).toFixed(4)} 1 0" data-visor="${a.id}|${i}" aria-label="${u("ampliar")}: ${leg}">${foto(n, "", `(min-width:960px) ${Math.round(o.r(i) / o.soma * 90)}vw, ${Math.round(o.r(i) / o.soma * 100)}vw`)}<span>${leg}</span></button>`; }).join("")}</div>`).join("")}</div>${a.f.length > 7 ? `<div class="botoes mais"><button class="bt" data-todas>${u("verTodas")} (${a.f.length})</button></div>` : ""}`;
 
   const telas = {
     inicio: () => `
       <section class="capa">
-        <picture><source media="(min-width:760px)" srcset="fotos/quarto-noite-m.webp 1700w, fotos/quarto-noite.webp 2600w" sizes="100vw"><img src="fotos/quarto-v-m.webp" srcset="fotos/quarto-v-p.webp 667w, fotos/quarto-v-m.webp 1133w, fotos/quarto-v.webp 1733w" sizes="100vw" alt="${lang === "pt" ? "Cama do Studio com roupa branca e manta de tricô terracota" : "The studio's bed with white linen and a terracotta knitted throw"}" fetchpriority="high"></picture>
+        <picture><source media="(min-width:600px)" srcset="fotos/quarto-noite-m.webp 1700w, fotos/quarto-noite.webp 2600w" sizes="100vw"><img src="fotos/capa-clara.webp" srcset="fotos/capa-clara-p.webp 800w, fotos/capa-clara.webp 1300w" sizes="100vw" alt="${lang === "pt" ? "Quarto do Studio, com cama de casal, manta terracota e janela ampla" : "The studio's bedroom, with a double bed, a terracotta throw and a wide window"}" fetchpriority="high"></picture>
         <div class="capa-texto"><h1>${u("ola")}</h1><p>${u("sub")}</p><a class="bt claro" href="#info-chegar">${u("verCheckin")}</a></div>
         <svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="${ONDA}"/></svg>
       </section>
@@ -141,7 +141,7 @@
 
   function cartao(l) {
     if (!l.foto) return `<a class="cartao so-nome" href="${mapa(l.m)}" ${fora}><h3>${l.n}</h3><p>${t(l.d)}</p>${l.e ? `<p>${l.e}</p>` : ""}<span class="ir">${ic("map-pin")}${u("mapa")}</span></a>`;
-    return `<a class="cartao" href="${mapa(l.m)}" ${fora}><div class="moldura">${foto(l.foto, (lang === "pt" ? "Fachada: " : "Storefront: ") + l.n, "(min-width:960px) 34vw, 100vw")}</div><h3>${l.n}</h3><p>${t(l.d)}</p>${l.e ? `<p>${l.e}</p>` : ""}${ic("map-pin")}</a>`;
+    return `<a class="cartao${l.e ? " largo" : ""}" href="${mapa(l.m)}" ${fora}><div class="moldura">${foto(l.foto, (lang === "pt" ? "Fachada: " : "Storefront: ") + l.n, "(min-width:960px) 34vw, 100vw")}</div><h3>${l.n}</h3><p>${t(l.d)}</p>${l.e ? `<p>${l.e}</p>` : ""}${ic("map-pin")}</a>`;
   }
 
   /* ---------- Render ---------- */
@@ -221,6 +221,7 @@
     else if (el = b("[data-copiar]")) copiar(el);
     else if (b("[data-busca]")) abrirBusca();
     else if (b("[data-fechar]")) b("dialog").close();
+    else if (el = b("[data-todas]")) { $(".galeria").classList.add("toda"); el.parentElement.remove(); }
     else if (el = b("[data-visor]")) { const [id, i] = el.dataset.visor.split("|"); abrirVisor(id, +i); }
     else if (el = b("[data-passo]")) passo(+el.dataset.passo);
     else if (b("[data-limpar]")) { feitos.clear(); guarda.por("saida", "[]"); render(false); }

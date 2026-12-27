@@ -27,6 +27,7 @@ const GUIA = {
     copiado: { pt: "Senha copiada", en: "Password copied" },
     copieVoce: { pt: "Senha selecionada", en: "Password selected" },
     pedirBerco: { pt: "Solicitar o berço", en: "Request the crib" },
+    verTodas: { pt: "Ver todas as fotos", en: "See all photos" },
     seguinte: { pt: "Ver", en: "See" },
     info: { pt: "Informações", en: "Stay info" },
     infoCurto: { pt: "Estadia", en: "Stay" },
