@@ -10,3 +10,7 @@ Guia digital do hóspede do Studio Soul Housing, no Noroeste, em Brasília. Em p
 - O guia é o mesmo para todos os hóspedes e não precisa mudar a cada reserva.
 
 Fotos do Studio e do prédio: acervo da hospedagem. Fotos de Brasília: Unsplash, com créditos na página. Ícones: Lucide (ISC). Fontes: Mona Sans e Italiana (OFL).
+
+## Ao publicar uma mudança
+
+Troque o `?v=` dos cinco arquivos no `index.html` (por exemplo, `?v=20261228a`). Assim o celular baixa tudo novo e não mistura versões.
