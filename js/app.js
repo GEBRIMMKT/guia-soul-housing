@@ -28,8 +28,8 @@
     const min = Math.round(720 - 4 * (lon - ha) - eq - 180), h = Math.floor(min / 60), m = String(min % 60).padStart(2, "0");
     return lang === "pt" ? `${h}h${m}` : `${h - 12}:${m} pm`;
   };
-  const poente = () => { const p = GUIA.poente; return `<section class="poente" id="sol"><img src="fotos/bsb-poente-p.webp" srcset="fotos/bsb-poente-p.webp 1000w, fotos/bsb-poente.webp 1800w" sizes="(min-width:760px) 100vw, 160vw" width="1800" height="1351" alt="${t(p.alt)}" loading="lazy" decoding="async">
-      <div class="poente-txt"><p>${t(p.hoje)}<strong>${horaSol()}</strong></p><div><h2>${t(p.t)}</h2><ul>${p.lugares.map(([n, m]) => `<li><a href="${mapa(m)}" ${fora}>${n}</a></li>`).join("")}</ul></div></div></section>`; };
+  const poente = () => { const p = GUIA.poente; return `<section class="poente" id="sol"><div class="poente-txt"><h2>${t(p.t)}</h2><p>${t(p.hoje)} ${horaSol()}. ${t(p.assistir)}</p><ul>${p.lugares.map(([n, m]) => `<li><a href="${mapa(m)}" ${fora}>${n}</a></li>`).join("")}</ul></div>
+      <img src="fotos/bsb-entardecer-p.webp" srcset="fotos/bsb-entardecer-p.webp 1000w, fotos/bsb-entardecer.webp 1800w" sizes="(min-width:960px) 64vw, 110vw" width="1800" height="1180" alt="${t(p.alt)}" loading="lazy" decoding="async"><svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="${ONDA}"/></svg></section>`; };
   const rota = () => { const [v, a, b] = decodeURIComponent(location.hash.slice(1)).split("-"); return ["inicio", "studio", "info", "explorar", "contato"].includes(v) ? { v, a, b } : { v: "inicio" }; };
 
   /* ---------- Moldura ---------- */

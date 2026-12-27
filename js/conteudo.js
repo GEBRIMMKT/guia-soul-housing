@@ -275,9 +275,10 @@ const GUIA = {
   ],
   /* Pôr do sol: o horário é calculado sozinho, todo dia, para Brasília */
   poente: {
-    hoje: { pt: "Pôr do sol hoje em Brasília", en: "Sunset today in Brasília" },
-    t: { pt: "O céu de Brasília merece uma pausa no fim do dia", en: "Brasília's sky is worth a pause at the end of the day" },
+    hoje: { pt: "Hoje em Brasília, às", en: "Today in Brasília, at" },
+    t: { pt: "Pôr do sol", en: "Sunset" },
     linha: { pt: "Hoje o sol se põe às", en: "Today the sun sets at" },
+    assistir: { pt: "Onde assistir:", en: "Where to watch it:" },
     onde: { pt: "Onde ver", en: "Where to watch" },
     alt: { pt: "O Congresso Nacional em silhueta contra o céu alaranjado do pôr do sol", en: "The National Congress in silhouette against an orange sunset sky" },
     lugares: [["Pontão do Lago Sul", "Pontão do Lago Sul, Brasília"], ["Ermida Dom Bosco", "Ermida Dom Bosco, Brasília"], ["Praça do Cruzeiro", "Praça do Cruzeiro, Brasília"]]
