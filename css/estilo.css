@@ -107,6 +107,15 @@ p { text-wrap: pretty; } small { font-size: .88rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
+/* Pôr do sol */
+.sol-hoje { text-align: center; margin-top: 18px; color: var(--cinza); } .sol-hoje b { color: var(--tinta); font-weight: 600; } .sol-hoje a { color: var(--oliva); font-weight: 500; text-decoration: underline; text-underline-offset: 5px; white-space: nowrap; display: inline-block; padding: 8px 0; }
+.poente { position: relative; margin-top: 72px; color: #fff; background: #2b1d10; overflow: hidden; scroll-margin-top: -26px; } .poente > img { position: absolute; inset: 0; object-position: 58% 70%; } .poente::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#1c120873, #1c120840 32%, #1c120899 55%, #1c1208b3); }
+.poente-txt { position: relative; z-index: 1; min-height: min(78svh, 620px); padding: 48px var(--lado) 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; text-align: center; text-shadow: 0 1px 14px #1c120880; } .poente strong { display: block; font: 400 clamp(5.2rem, 24vw, 10rem)/1 var(--tit); margin-top: 6px; white-space: nowrap; } .poente h2 { color: #fff; -webkit-text-stroke: .6px #fff; max-width: 17ch; margin: auto; }
+.poente ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 26px; margin-top: 18px; } .poente li a { display: grid; place-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; } .poente :focus-visible { outline-color: #fff; } .poente + .creditos { margin-top: 0; }
+@media (min-width: 960px) { .poente { margin-top: 110px; } .poente-txt { min-height: min(86svh, 760px); padding-block: 74px 66px; } .poente h2 { font-size: 3rem; max-width: 24ch; } }
+
+[data-tela=inicio] .rodape { position: relative; z-index: 1; margin-top: -45px; } [data-tela=inicio] .poente-txt { padding-bottom: 92px; } @media (min-width: 960px) { [data-tela=inicio] .rodape { margin-top: -89px; } [data-tela=inicio] .poente-txt { padding-bottom: 140px; } }
+
 /* Celular */
 .mais { display: none; }
 @media (max-width: 599.98px) {

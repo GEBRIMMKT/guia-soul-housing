@@ -8,7 +8,7 @@
    chegam pelo chat.
    ===================================================================== */
 const GUIA = {
-  wifi: { rede: "AP 205 - 5G", senha: "Soul1234#" },
+  wifi: { rede: "AP 208 - 5G", senha: "Soul1234#" },
   whatsapp: "5561991117916",
   whatsappTexto: "(61) 99111-7916",
   pdf: { pt: ["guia-soul-housing-pt.pdf", "Guia Soul Housing — Português.pdf"], en: ["soul-housing-guest-guide-en.pdf", "Soul Housing Guest Guide — English.pdf"] },
@@ -273,7 +273,16 @@ const GUIA = {
     { n: { pt: "Ponte JK", en: "JK Bridge" }, foto: "bsb-ponte", d: { pt: "Três arcos sobre o lago.", en: "Three arches across the lake." }, m: "Ponte JK, Brasília" },
     { n: { pt: "Estádio Mané Garrincha", en: "Mané Garrincha Stadium" }, foto: "bsb-estadio", d: { pt: "Jogos e grandes shows.", en: "Football and major concerts." }, m: "Estádio Nacional Mané Garrincha, Brasília" }
   ],
-  creditos: { pt: "Fotos de Brasília: @aanapaes, @anitamonteiro, @slumki, @jballa, @gfrshoots, @danielpcosta, @roinuj16 e @weigler, via Unsplash.", en: "Brasília photos: @aanapaes, @anitamonteiro, @slumki, @jballa, @gfrshoots, @danielpcosta, @roinuj16 and @weigler, via Unsplash." },
+  /* Pôr do sol: o horário é calculado sozinho, todo dia, para Brasília */
+  poente: {
+    hoje: { pt: "Pôr do sol hoje em Brasília", en: "Sunset today in Brasília" },
+    t: { pt: "O céu de Brasília merece uma pausa no fim do dia", en: "Brasília's sky is worth a pause at the end of the day" },
+    linha: { pt: "Hoje o sol se põe às", en: "Today the sun sets at" },
+    onde: { pt: "Onde ver", en: "Where to watch" },
+    alt: { pt: "O Congresso Nacional em silhueta contra o céu alaranjado do pôr do sol", en: "The National Congress in silhouette against an orange sunset sky" },
+    lugares: [["Pontão do Lago Sul", "Pontão do Lago Sul, Brasília"], ["Ermida Dom Bosco", "Ermida Dom Bosco, Brasília"], ["Praça do Cruzeiro", "Praça do Cruzeiro, Brasília"]]
+  },
+  creditos: { pt: "Fotos de Brasília: @telmofilho, @aanapaes, @anitamonteiro, @slumki, @jballa, @gfrshoots, @danielpcosta, @roinuj16 e @weigler, via Unsplash.", en: "Brasília photos: @telmofilho, @aanapaes, @anitamonteiro, @slumki, @jballa, @gfrshoots, @danielpcosta, @roinuj16 and @weigler, via Unsplash." },
 
   textos: {
     noroeste: { pt: "Noroeste", en: "Noroeste" }, brasilia: { pt: "Brasília", en: "Brasília" },
@@ -307,6 +316,7 @@ const GUIA = {
     { icone: "pill", rota: "explorar-noroeste-farm", t: { pt: "Farmácia", en: "Pharmacy" }, s: { pt: "Drogasil, no prédio", en: "Drogasil, in the building" }, k: "remedio drogaria drugstore medicine" },
     { icone: "shopping-basket", rota: "explorar-noroeste-merc", t: { pt: "Mercados", en: "Groceries" }, s: { pt: "Bellavia e Big Box", en: "Bellavia and Big Box" }, k: "mercado supermercado compras supermarket shopping grocery" },
     { icone: "croissant", rota: "explorar-noroeste-cafe", t: { pt: "Cafés e padarias", en: "Cafés and bakeries" }, s: { pt: "Explorar o Noroeste", en: "Explore Noroeste" }, k: "padaria cafe da manha pao breakfast bakery coffee" },
+    { icone: "compass", rota: "inicio-sol", t: { pt: "Pôr do sol", en: "Sunset" }, s: { pt: "O horário de hoje e onde ver", en: "Today's time and where to watch" }, k: "por do sol entardecer fim de tarde ceu sunset sky evening" },
     { icone: "compass", rota: "explorar-brasilia", t: { pt: "Passeios em Brasília", en: "Things to do in Brasília" }, s: { pt: "Arquitetura, lago e mirantes", en: "Architecture, lake and viewpoints" }, k: "turismo passeio monumento visitar tourism sightseeing museum" }
   ],
   populares: [0, 3, 1, 5, 6, 4]

@@ -18,6 +18,18 @@
   const fora = 'target="_blank" rel="noopener"';
   const atende = () => { const h = +new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "America/Sao_Paulo" }).format(new Date()); return h >= GUIA.atendimento[0] && h < GUIA.atendimento[1]; };
   const status = () => `<p class="status ${atende() ? "on" : ""}">${atende() ? u("online") : u("offline")}</p>`;
+  /* Horário do pôr do sol de hoje, sempre em Brasília */
+  const horaSol = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(i => [i.type, +i.value]));
+    const R = Math.PI / 180, lat = -15.79, lon = -47.93, g = 2 * Math.PI / 365 * (Math.round((Date.UTC(p.year, p.month - 1, p.day) - Date.UTC(p.year, 0, 1)) / 864e5) + .75);
+    const eq = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g));
+    const dec = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+    const ha = Math.acos(Math.cos(90.833 * R) / (Math.cos(lat * R) * Math.cos(dec)) - Math.tan(lat * R) * Math.tan(dec)) / R;
+    const min = Math.round(720 - 4 * (lon - ha) - eq - 180), h = Math.floor(min / 60), m = String(min % 60).padStart(2, "0");
+    return lang === "pt" ? `${h}h${m}` : `${h - 12}:${m} pm`;
+  };
+  const poente = () => { const p = GUIA.poente; return `<section class="poente" id="sol"><img src="fotos/bsb-poente-p.webp" srcset="fotos/bsb-poente-p.webp 1000w, fotos/bsb-poente.webp 1800w" sizes="(min-width:760px) 100vw, 160vw" width="1800" height="1351" alt="${t(p.alt)}" loading="lazy" decoding="async">
+      <div class="poente-txt"><p>${t(p.hoje)}<strong>${horaSol()}</strong></p><div><h2>${t(p.t)}</h2><ul>${p.lugares.map(([n, m]) => `<li><a href="${mapa(m)}" ${fora}>${n}</a></li>`).join("")}</ul></div></div></section>`; };
   const rota = () => { const [v, a, b] = decodeURIComponent(location.hash.slice(1)).split("-"); return ["inicio", "studio", "info", "explorar", "contato"].includes(v) ? { v, a, b } : { v: "inicio" }; };
 
   /* ---------- Moldura ---------- */
@@ -76,7 +88,8 @@
         <svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="${ONDA}"/></svg>
       </section>
       <section class="achar"><button class="campo" data-busca>${ic("search")}<span>${u("busca")}</span></button>
-        <nav class="atalhos" aria-label="${lang === "pt" ? "Atalhos" : "Shortcuts"}">${GUIA.atalhos.map(a => `<a href="#${a.rota}">${ic(a.icone)}<span>${t(a.t)}</span></a>`).join("")}</nav></section>
+        <nav class="atalhos" aria-label="${lang === "pt" ? "Atalhos" : "Shortcuts"}">${GUIA.atalhos.map(a => `<a href="#${a.rota}">${ic(a.icone)}<span>${t(a.t)}</span></a>`).join("")}</nav>
+        <p class="sol-hoje">${t(GUIA.poente.linha)} <b>${horaSol()}</b>. <a href="#inicio-sol">${t(GUIA.poente.onde)}</a></p></section>
       ${GUIA.wifi ? `<section class="bloco wifi-sec">${wifi()}</section>` : ""}
       <section class="bloco sobre"><div class="sobre-txt"><h2>${u("sobre")}</h2><p>${u("sobreTxt")}</p><a class="bt" href="#studio">${u("verFotos")}</a></div>
         <a class="colagem" href="#studio" aria-label="${u("verFotos")}">${["sala-aparador", "mesa-prato", "quarto-luz"].map(n => foto(n, "", "(min-width:960px) 32vw, 55vw")).join("")}</a></section>
@@ -85,7 +98,8 @@
         <div id="painel" aria-live="polite">${painel()}</div></div></section>
       <section class="tira-sec"><h2>${u("ambientes")}</h2><div class="tira">${[["quarto", "quarto-janela"], ["sala", "sala-vertical"], ["mesa", "mesa-vertical"], ["cozinha", "cozinha-lado"], ["banheiro", "banheiro-armarios"]].map(([id, f]) => `<a href="#studio-${id}">${foto(f, "", "(min-width:960px) 28vw, 80vw")}<span>${t(GUIA.fotos.find(x => x.id === id).nome)}</span></a>`).join("")}</div></section>
       <section class="bloco terreo"><div class="cab"><h2>${u("perto")}</h2><p>${u("pertoSub")}</p></div>
-        <div class="fita">${GUIA.lugares.filter(l => l.foto).map(cartao).join("")}</div><a class="bt" href="#explorar-noroeste">${u("verBairro")}</a></section>`,
+        <div class="fita">${GUIA.lugares.filter(l => l.foto).map(cartao).join("")}</div><a class="bt" href="#explorar-noroeste">${u("verBairro")}</a></section>
+      ${poente()}`,
 
     studio: r => {
       const a = GUIA.fotos.find(f => f.id === r.a) || GUIA.fotos[0], prox = GUIA.fotos[(GUIA.fotos.indexOf(a) + 1) % GUIA.fotos.length];
@@ -104,7 +118,7 @@
     explorar: r => {
       const bsb = r.a === "brasilia";
       const topo = `<h1>${bsb ? x("bsbT") : x("explorarT")}</h1>${seg([["noroeste", x("noroeste"), "explorar-noroeste"], ["brasilia", x("brasilia"), "explorar-brasilia"]], bsb ? "brasilia" : "noroeste", u("explorar"))}`;
-      if (bsb) return `<section class="bloco pagina">${topo}<div class="passeios">${GUIA.passeios.map(p => `<a class="passeio" href="${mapa(p.m)}" ${fora}><div class="moldura">${foto(p.foto, t(p.n))}</div><h2>${t(p.n)}</h2><p>${t(p.d)}</p><span class="ir">${ic("map-pin")}${u("mapa")}</span></a>`).join("")}</div><p class="creditos">${t(GUIA.creditos)}</p></section>`;
+      if (bsb) return `<section class="bloco pagina">${topo}<div class="passeios">${GUIA.passeios.map(p => `<a class="passeio" href="${mapa(p.m)}" ${fora}><div class="moldura">${foto(p.foto, t(p.n))}</div><h2>${t(p.n)}</h2><p>${t(p.d)}</p><span class="ir">${ic("map-pin")}${u("mapa")}</span></a>`).join("")}</div></section>${poente()}<p class="creditos bloco">${t(GUIA.creditos)}</p>`;
       const f = GUIA.filtros.some(c => c.id === r.b) ? r.b : "todos", ok = GUIA.lugares.filter(l => f === "todos" || l.c === f), no = ok.filter(l => l.no), ar = ok.filter(l => !l.no);
       return `<section class="bloco pagina">${topo}
         <div class="chips">${GUIA.filtros.map(c => `<a href="#explorar-noroeste-${c.id}" ${c.id === f ? 'aria-current="true"' : ""}>${c.icone ? ic(c.icone) : ""}${t(c.nome)}</a>`).join("")}</div>
@@ -153,9 +167,9 @@
       moldura(r); $("#conteudo").innerHTML = telas[r.v](r);
       const c = $(".chips"); if (c) { c.scrollLeft = chips; const at = $("[aria-current]", c); if (at && (at.offsetLeft < c.scrollLeft || at.offsetLeft + at.offsetWidth > c.scrollLeft + c.clientWidth)) c.scrollLeft = at.offsetLeft - 24; }
       const nome = $("#conteudo h1")?.textContent.replace(/\.$/, "") || ""; document.title = r.v === "inicio" ? "Soul Housing" : `${nome} | Soul Housing`;
-      let alvo = foco && (r.b || (r.v === "contato" && r.a)) ? document.getElementById(r.b || r.a) : null;
+      let alvo = foco && (r.b || (["contato", "inicio"].includes(r.v) && r.a)) ? document.getElementById(r.b || r.a) : null;
       if (alvo?.tagName === "DETAILS") alvo = $("summary", alvo);
-      if (alvo) { alvo.scrollIntoView({ block: alvo.tagName === "SUMMARY" ? "start" : "center" }); alvo.classList.add("achou"); }
+      if (alvo) { alvo.scrollIntoView({ block: alvo.tagName === "SUMMARY" || alvo.id === "sol" ? "start" : "center" }); if (alvo.id !== "sol") alvo.classList.add("achou"); }
       else if (foco && chave !== antes) { scrollTo(0, 0); if (antes) $("#conteudo").focus({ preventScroll: true }); }
       antes = chave;
     };
@@ -219,6 +233,7 @@
     if (el = b("[data-lang]")) { lang = el.dataset.lang; guarda.por("lang", lang); render(false); }
     else if (el = b("[data-momento]")) { momento = el.dataset.momento; guarda.por("momento", momento); $$("[data-momento]").forEach(m => m.setAttribute("aria-pressed", m === el)); $("#painel").innerHTML = painel(); }
     else if (el = b("[data-copiar]")) copiar(el);
+    else if ((el = b(".sol-hoje a")) && el.hash === location.hash) $("#sol").scrollIntoView({ block: "start", behavior: "smooth" });
     else if (b("[data-busca]")) abrirBusca();
     else if (b("[data-fechar]")) b("dialog").close();
     else if (el = b("[data-todas]")) { $(".galeria").classList.add("toda"); el.parentElement.remove(); }
